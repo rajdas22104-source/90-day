@@ -1,854 +1,649 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>90-DAY DISCIPLINE | Master Your Mind</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            obsidian: '#0B0F17',
-            surface: '#131A26',
-            surfaceLight: '#1C2536',
-            cyberCyan: '#06B6D4',
-            cyberEmerald: '#10B981',
-            cyberAmber: '#F59E0B',
-            cyberRed: '#EF4444',
-          },
-        },
-      },
-    };
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90-Day Discipline Tracker</title>
   <style>
-    /* Custom subtle animations and scrollbar */
+    :root {
+      --bg: #0b0f19;
+      --card: #131b2e;
+      --card-hover: #1a243d;
+      --border: #24304d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #00e5a3;
+      --accent-dim: rgba(0, 229, 163, 0.14);
+      --danger: #f43f5e;
+      --danger-dim: rgba(244, 63, 94, 0.14);
+      --warn: #f59e0b;
+      --warn-dim: rgba(245, 158, 11, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: #0B0F17;
-      color: #E2E8F0;
-      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px 14px 48px;
+      max-width: 540px;
+      margin: 0 auto;
     }
-    .glow-emerald {
-      box-shadow: 0 0 24px rgba(16, 185, 129, 0.28), inset 0 0 12px rgba(16, 185, 129, 0.12);
+
+    header {
+      text-align: center;
+      margin-bottom: 18px;
     }
-    .glow-amber {
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.18), inset 0 0 8px rgba(245, 158, 11, 0.08);
+
+    header h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.4px;
+      color: var(--accent);
     }
-    .glow-cyan {
-      box-shadow: 0 0 18px rgba(6, 182, 212, 0.22);
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
     }
-    .habit-check {
-      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+
+    .date-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
     }
-    .habit-card:active .habit-check {
-      transform: scale(0.92);
+
+    .date-bar button {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: 600;
     }
-    @keyframes popIn {
-      0% { transform: scale(0.94); opacity: 0.7; }
-      100% { transform: scale(1); opacity: 1; }
+
+    .date-bar button:active { opacity: 0.8; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
-    .animate-pop {
-      animation: popIn 0.22s ease-out forwards;
+
+    .status-card {
+      text-align: center;
+      transition: all 0.25s ease;
     }
-    /* Hide number input arrows */
-    input[type=number]::-webkit-inner-spin-button,
-    input[type=number]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
+
+    .status-card.pass {
+      border-color: var(--accent);
+      background: var(--accent-dim);
     }
-    input[type=number] {
-      -moz-appearance: textfield;
+
+    .status-card.fail {
+      border-color: var(--danger);
+      background: var(--danger-dim);
+    }
+
+    .status-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    .status-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 3px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-toggle button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .mode-toggle button.active {
+      background: var(--accent);
+      color: #062119;
+    }
+
+    .habit-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .habit-item:last-child { border-bottom: none; }
+    .habit-item:hover { background: var(--card-hover); }
+
+    .habit-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .habit-item.done .checkbox {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #062119;
+    }
+
+    .habit-item.done .habit-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .habit-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .satisfaction-box {
+      padding: 10px;
+      background: #0f172a;
+      border-radius: 10px;
+      margin: 6px 8px 10px;
+      border: 1px solid var(--border);
+    }
+
+    .satisfaction-box span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .sat-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .sat-btns button {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sat-btns button.yes.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .sat-btns button.no.active {
+      background: var(--danger-dim);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .timer-display {
+      font-family: monospace;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .timer-btns button {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+
+    .timer-btns button.start {
+      background: var(--accent);
+      color: #062119;
+      border-color: var(--accent);
+    }
+
+    .weight-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .weight-row input {
+      width: 90px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .weight-row button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #062119;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .heatmap {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+    }
+
+    .day-cell {
+      aspect-ratio: 1;
+      border-radius: 5px;
+      background: #1e293b;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .day-cell.active { border-color: #fff; }
+    .day-cell.pass { background: var(--accent); color: #062119; font-weight: 700; }
+    .day-cell.partial { background: var(--warn); color: #1c1302; font-weight: 700; }
+    .day-cell.fail { background: var(--danger); color: #fff; }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      font-size: 0.85rem;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stats strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--accent);
     }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 pb-10">
+<body>
 
-  <!-- Main Container -->
-  <div class="max-w-lg mx-auto px-4 pt-5 space-y-5">
+  <header>
+    <h1>90-DAY DISCIPLINE TRACKER</h1>
+    <div class="subtitle">21 Dec 2026 &rarr; 20 Mar 2027 | Target: 85 kg &rarr; 75 kg</div>
+  </header>
 
-    <!-- 1. HEADER & DAY COUNTER -->
-    <header class="bg-surface border border-slate-800/90 rounded-2xl p-4 sm:p-5 relative overflow-hidden">
-      <!-- Subtle top accent line -->
-      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-emerald-400 to-cyan-500 opacity-80"></div>
-
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-cyan-400">SOC Discipline Protocol</span>
-          </div>
-          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">
-            90-DAY DISCIPLINE
-          </h1>
-          <p id="header-subtitle" class="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">
-            Master Your Mind • Day 1 / 90
-          </p>
-        </div>
-
-        <!-- Streak Badge -->
-        <div class="flex flex-col items-end shrink-0">
-          <div class="bg-obsidian border border-slate-700/80 rounded-xl px-3 py-1.5 flex items-center gap-1.5 glow-cyan">
-            <span class="text-sm">🔥</span>
-            <div class="text-right">
-              <div id="header-streak" class="font-mono text-sm font-bold text-cyan-300 leading-none">0d</div>
-              <div class="text-[9px] uppercase tracking-wider text-slate-400">Streak</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Overall 90-Day Progress Bar -->
-      <div class="mt-4">
-        <div class="flex justify-between items-center text-[11px] font-mono mb-1.5">
-          <span class="text-slate-400">90-Day Progress</span>
-          <span id="overall-progress-text" class="text-emerald-400 font-bold">0% (0/90 wins)</span>
-        </div>
-        <div class="w-full h-2.5 bg-obsidian rounded-full overflow-hidden border border-slate-800">
-          <div id="overall-progress-bar" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 0%;"></div>
-        </div>
-      </div>
-
-      <!-- Weight Tracker Pill (85 kg -> 75 kg) -->
-      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 bg-obsidian/80 border border-slate-800/90 rounded-xl px-3 py-2.5">
-        <div class="flex items-center gap-2">
-          <span class="text-base">⚖️</span>
-          <div>
-            <div class="text-[11px] text-slate-400 font-medium">Weight Target: <span class="text-slate-200 font-mono">85 → 75 kg</span></div>
-            <div id="weight-delta" class="text-[10px] font-mono text-cyan-400">0.0 kg lost • 10.0 kg to go</div>
-          </div>
-        </div>
-        <button id="open-weight-btn" class="text-xs font-mono font-semibold bg-surfaceLight hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 rounded-lg px-2.5 py-1.5 transition active:scale-95">
-          <span id="current-weight-display">85.0</span> kg ✎
-        </button>
-      </div>
-    </header>
-
-    <!-- DATE NAVIGATOR -->
-    <section class="flex items-center justify-between bg-surface border border-slate-800/90 rounded-2xl px-3 py-2.5">
-      <button id="prev-day-btn" class="w-10 h-10 flex items-center justify-center rounded-xl bg-obsidian border border-slate-800 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 active:scale-90 transition" aria-label="Previous Day">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-      </button>
-
-      <div class="text-center">
-        <div id="selected-day-label" class="text-xs font-mono uppercase tracking-widest text-cyan-400 font-bold">DAY 1</div>
-        <div id="selected-date-label" class="text-sm font-semibold text-white">Dec 20, 2026</div>
-      </div>
-
-      <button id="next-day-btn" class="w-10 h-10 flex items-center justify-center rounded-xl bg-obsidian border border-slate-800 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 active:scale-90 transition" aria-label="Next Day">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-      </button>
-    </section>
-
-    <!-- 2. DAILY CHECKLIST (TOP 6 HABITS) -->
-    <section class="space-y-2.5">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">Daily Targets (Top 6)</h2>
-        <button id="jump-today-btn" class="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 underline underline-offset-2 hidden">Jump to Today</button>
-      </div>
-
-      <div id="habits-list" class="space-y-2.5">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </section>
-
-    <!-- 3. AUTO-CALCULATED 7TH STATUS CARD ("MANN PE KAABU") -->
-    <section id="control-card" class="rounded-2xl p-4 sm:p-5 border transition-all duration-300 bg-surface border-slate-800">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-mono uppercase tracking-widest text-slate-400 font-semibold">7th Metric • Daily Verdict</span>
-        </div>
-        <!-- Strictness Toggle Chip -->
-        <button id="strictness-toggle" class="text-[10px] font-mono px-2.5 py-1 rounded-full border border-slate-700 bg-obsidian text-slate-300 hover:border-cyan-500/50 transition active:scale-95">
-          Rule: <span id="strictness-label" class="text-cyan-400 font-bold">Strict 6/6</span>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-3.5">
-        <div id="control-icon-box" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 bg-obsidian border border-slate-700">
-          🧠
-        </div>
-        <div class="min-w-0 flex-1">
-          <div id="control-title" class="text-base sm:text-lg font-extrabold tracking-tight text-slate-200 leading-snug">
-            Abhi Control Baki Hai (0/6)
-          </div>
-          <p id="control-subtitle" class="text-xs text-slate-400 mt-0.5">
-            Complete your top 6 habits to conquer your mind today.
-          </p>
-        </div>
-      </div>
-
-      <!-- Mini 6-dot progress bar -->
-      <div id="control-dots" class="grid grid-cols-6 gap-1.5 mt-4">
-        <div class="h-1.5 rounded-full bg-slate-800"></div>
-        <div class="h-1.5 rounded-full bg-slate-800"></div>
-        <div class="h-1.5 rounded-full bg-slate-800"></div>
-        <div class="h-1.5 rounded-full bg-slate-800"></div>
-        <div class="h-1.5 rounded-full bg-slate-800"></div>
-        <div class="h-1.5 rounded-full bg-slate-800"></div>
-      </div>
-    </section>
-
-    <!-- 5. QUICK STATS -->
-    <section class="grid grid-cols-2 gap-2.5">
-      <div class="bg-surface border border-slate-800/90 rounded-2xl p-3.5">
-        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Current Streak</div>
-        <div class="flex items-baseline gap-1.5 mt-1">
-          <span id="stat-streak" class="text-2xl font-mono font-bold text-cyan-400">0</span>
-          <span class="text-xs text-slate-500">days</span>
-        </div>
-      </div>
-
-      <div class="bg-surface border border-slate-800/90 rounded-2xl p-3.5">
-        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Mann pe Kaabu</div>
-        <div class="flex items-baseline gap-1.5 mt-1">
-          <span id="stat-wins" class="text-2xl font-mono font-bold text-emerald-400">0</span>
-          <span class="text-xs text-slate-500">/ 90 days</span>
-        </div>
-      </div>
-
-      <div class="bg-surface border border-slate-800/90 rounded-2xl p-3.5">
-        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">THM Labs Solved</div>
-        <div class="flex items-baseline gap-1.5 mt-1">
-          <span id="stat-thm" class="text-2xl font-mono font-bold text-white">0</span>
-          <span class="text-xs text-slate-500">labs</span>
-        </div>
-      </div>
-
-      <div class="bg-surface border border-slate-800/90 rounded-2xl p-3.5">
-        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">Gym Sessions</div>
-        <div class="flex items-baseline gap-1.5 mt-1">
-          <span id="stat-gym" class="text-2xl font-mono font-bold text-white">0</span>
-          <span class="text-xs text-slate-500">sessions</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. 90-DAY HEATMAP / GRID CALENDAR -->
-    <section class="bg-surface border border-slate-800/90 rounded-2xl p-4">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-xs font-mono uppercase tracking-wider text-slate-300 font-semibold">90-Day Heatmap</h2>
-        <div class="flex items-center gap-2.5 text-[10px] text-slate-400">
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>Win</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span>Partial</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-800 inline-block"></span>0-3</span>
-        </div>
-      </div>
-
-      <div id="heatmap-grid" class="grid grid-cols-10 gap-1.5">
-        <!-- 90 boxes injected by JS -->
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="bg-surface/60 border border-slate-800/80 rounded-2xl p-4 text-center space-y-3">
-      <p class="text-[11px] text-slate-400 leading-relaxed">
-        📱 <strong class="text-slate-200">Install on Android:</strong> Open this page in Chrome → tap <span class="font-mono text-cyan-400">⋮</span> menu → <strong class="text-slate-200">"Add to Home screen"</strong> to use it like a native offline app.
-      </p>
-      <div class="flex items-center justify-center gap-3 pt-1">
-        <button id="open-settings-btn" class="text-[11px] font-mono text-slate-400 hover:text-cyan-400 transition px-2.5 py-1.5 rounded-lg border border-slate-800 bg-obsidian">
-          Start Date
-        </button>
-        <button id="open-reset-btn" class="text-[11px] font-mono text-red-400/90 hover:text-red-300 transition px-2.5 py-1.5 rounded-lg border border-red-900/40 bg-obsidian">
-          Reset Challenge
-        </button>
-      </div>
-      <p class="text-[10px] text-slate-600 font-mono">All progress is stored locally in your device.</p>
-    </footer>
-
+  <div class="date-bar">
+    <button onclick="changeDay(-1)">&larr; Prev</button>
+    <div>
+      <strong id="dayLabel">Day 1</strong>
+      <span id="dateLabel" style="color: var(--muted); margin-left: 6px;"></span>
+    </div>
+    <button onclick="changeDay(1)">Next &rarr;</button>
   </div>
 
-  <!-- MODAL: Weight Update -->
-  <div id="weight-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-surface border border-slate-700 rounded-2xl p-5 w-full max-w-xs space-y-4 animate-pop">
-      <div>
-        <h3 class="text-base font-bold text-white">Update Current Weight</h3>
-        <p class="text-xs text-slate-400 mt-0.5">Target: 85.0 kg → 75.0 kg</p>
-      </div>
-      <div class="flex items-center gap-2">
-        <input id="weight-input" type="number" step="0.1" min="40" max="200" class="w-full bg-obsidian border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-lg font-mono font-bold text-white outline-none" />
-        <span class="text-sm font-mono text-slate-400">kg</span>
-      </div>
-      <div class="flex gap-2">
-        <button id="cancel-weight-btn" class="flex-1 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-slate-300 text-sm font-semibold">Cancel</button>
-        <button id="save-weight-btn" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-obsidian text-sm font-bold">Save</button>
+  <!-- 8th Auto-Calculated Card -->
+  <div id="statusCard" class="card status-card fail">
+    <div class="status-label">8. Aaj Mann Pe Kaabu Paya?</div>
+    <div id="statusTitle" class="status-title">PENDING (0/7)</div>
+    <div id="statusSub" style="font-size: 0.82rem; color: var(--muted);">
+      7/7 habits complete karo to win today.
+    </div>
+    <div class="mode-toggle">
+      <button id="strictBtn" class="active" onclick="setMode('strict')">Strict (7/7)</button>
+      <button id="flexBtn" onclick="setMode('flex')">Flex (6/7)</button>
+    </div>
+  </div>
+
+  <!-- 7 Habits -->
+  <div class="card" style="padding: 6px 8px;">
+    <div id="habitsList"></div>
+  </div>
+
+  <!-- 15 Min English Timer -->
+  <div class="card">
+    <div class="section-title">
+      <span>English Speaking Timer (15:00)</span>
+      <span style="font-size: 0.76rem; color: var(--muted);">Auto-ticks habit #7</span>
+    </div>
+    <div class="timer-row">
+      <div id="timerDisplay" class="timer-display">15:00</div>
+      <div class="timer-btns">
+        <button id="timerToggle" class="start" onclick="toggleTimer()">Start</button>
+        <button onclick="resetTimer()">Reset</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: Start Date Config -->
-  <div id="settings-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-surface border border-slate-700 rounded-2xl p-5 w-full max-w-xs space-y-4 animate-pop">
-      <div>
-        <h3 class="text-base font-bold text-white">Challenge Start Date</h3>
-        <p class="text-xs text-slate-400 mt-0.5">Day 1 of your 90-day streak.</p>
-      </div>
-      <input id="start-date-input" type="date" class="w-full bg-obsidian border border-slate-700 focus:border-cyan-500 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white outline-none" />
-      <div class="flex gap-2">
-        <button id="cancel-settings-btn" class="flex-1 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-slate-300 text-sm font-semibold">Cancel</button>
-        <button id="save-settings-btn" class="flex-1 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-obsidian text-sm font-bold">Save</button>
-      </div>
+  <!-- Weight Tracker -->
+  <div class="card">
+    <div class="section-title">
+      <span>Weight Tracker</span>
+      <span id="weightProgress" style="font-size: 0.8rem; color: var(--accent);"></span>
+    </div>
+    <div class="weight-row">
+      <input type="number" step="0.1" id="weightInput" placeholder="e.g. 84.5" />
+      <button onclick="saveWeight()">Save kg</button>
+      <span id="weightSavedMsg" style="font-size: 0.78rem; color: var(--muted);"></span>
     </div>
   </div>
 
-  <!-- MODAL: Reset Confirmation -->
-  <div id="reset-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-surface border border-red-900/60 rounded-2xl p-5 w-full max-w-xs space-y-4 animate-pop">
-      <div>
-        <h3 class="text-base font-bold text-red-400">Reset Challenge?</h3>
-        <p class="text-xs text-slate-300 mt-1">This will permanently clear all 90 days of habit check-ins and reset your progress to Day 1.</p>
-      </div>
-      <div class="flex gap-2">
-        <button id="cancel-reset-btn" class="flex-1 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-slate-300 text-sm font-semibold">Cancel</button>
-        <button id="confirm-reset-btn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold">Yes, Reset</button>
-      </div>
+  <!-- 90-Day Heatmap -->
+  <div class="card">
+    <div class="section-title">
+      <span>90-Day Heatmap</span>
+      <span style="font-size: 0.75rem; color: var(--muted);">Tap any day</span>
     </div>
-  </div>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-emerald-500/50 text-emerald-300 text-xs font-mono px-4 py-2.5 rounded-xl shadow-xl opacity-0 pointer-events-none transition-all duration-300">
-    Saved!
+    <div id="heatmap" class="heatmap"></div>
+    <div class="stats">
+      <div><strong id="daysWon">0</strong>Days Won</div>
+      <div><strong id="streakCount">0</strong>Current Streak</div>
+      <div><strong id="satCount">0</strong>Study Satisfied</div>
+    </div>
   </div>
 
   <script>
-    // ==========================================
-    // CONFIGURATION & STATE
-    // ==========================================
-    const STORAGE_KEY = 'raj_90day_discipline_v1';
-    const DEFAULT_START_DATE = '2026-12-20';
+    const START_DATE = new Date(2026, 11, 21); // 21 Dec 2026 (month is 0-indexed)
     const TOTAL_DAYS = 90;
-    const TARGET_START_WEIGHT = 85.0;
-    const TARGET_GOAL_WEIGHT = 75.0;
-    const ENGLISH_TIMER_SECONDS = 15 * 60; // 15:00
 
     const HABITS = [
-      { id: 'gym', title: 'Gym Workout', subtitle: 'Target: 85kg → 75kg • Abs & Chest', icon: '🏋️' },
-      { id: 'sugar', title: 'Zero Sugar Cut', subtitle: 'No sweets, cold drinks, or added sugar', icon: '🚫' },
-      { id: 'food', title: 'No Outside Food', subtitle: 'Strict Ghar ka Veg meal only', icon: '🥗' },
-      { id: 'thm', title: '1 TryHackMe Lab Daily', subtitle: 'Hands-on cybersecurity room solved', icon: '🛡️' },
-      { id: 'study', title: 'Cybersecurity Study', subtitle: 'Craw / SOC Analyst Prep', icon: '💻' },
-      { id: 'english', title: '15 Min English Speaking', subtitle: 'Speak aloud with built-in timer', icon: '🎙️', hasTimer: true },
+      { key: "gym", title: "1. Gym Workout", sub: "Target: 85 kg -> 75 kg" },
+      { key: "noSugar", title: "2. Zero Sugar", sub: "No sweets, cold drinks, tea sugar" },
+      { key: "noOutside", title: "3. No Outside Food", sub: "Sirf ghar ka vegetarian khana" },
+      { key: "noDinner", title: "4. Raat ka Khana Nahi Khana", sub: "No Dinner / Fasting" },
+      { key: "thm", title: "5. 1 TryHackMe Lab", sub: "Daily practical lab solve" },
+      { key: "study", title: "6. Cybersecurity Study", sub: "SOC / Craw prep", hasSatisfaction: true },
+      { key: "english", title: "7. English Speaking (15 min)", sub: "Use timer below or tick manually" }
     ];
 
-    let state = loadState();
-    let selectedDayIndex = getTodayDayIndex(); // 0 to 89
+    let data = JSON.parse(localStorage.getItem("discipline90_v2") || "{}");
+    if (!data.days) data.days = {};
+    if (!data.mode) data.mode = "strict";
 
-    // English Speaking Timer State
-    let timerRemaining = ENGLISH_TIMER_SECONDS;
-    let timerInterval = null;
-    let timerRunning = false;
-
-    // ==========================================
-    // LOCAL STORAGE HELPERS
-    // ==========================================
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          return {
-            startDate: parsed.startDate || DEFAULT_START_DATE,
-            currentWeight: typeof parsed.currentWeight === 'number' ? parsed.currentWeight : TARGET_START_WEIGHT,
-            strictRule: parsed.strictRule || 'strict', // 'strict' (6/6) or 'flexible' (5/6)
-            days: parsed.days || {}, // key: dayIndex (0..89), value: { gym: bool, ... }
-          };
-        }
-      } catch (e) {
-        console.error('Failed to load state:', e);
-      }
-      return {
-        startDate: DEFAULT_START_DATE,
-        currentWeight: TARGET_START_WEIGHT,
-        strictRule: 'strict',
-        days: {},
-      };
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error('Failed to save state:', e);
-      }
-    }
-
-    // ==========================================
-    // DATE UTILITIES
-    // ==========================================
-    function parseISODate(dateStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      return new Date(y, m - 1, d);
-    }
-
-    function addDays(baseDateStr, offset) {
-      const d = parseISODate(baseDateStr);
-      d.setDate(d.getDate() + offset);
-      return d;
-    }
-
-    function formatDisplayDate(dateObj) {
-      return dateObj.toLocaleDateString('en-IN', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-      });
-    }
-
-    function getTodayDayIndex() {
-      const start = parseISODate(state.startDate);
+    // Calculate initial day index based on today's date
+    function getTodayIndex() {
       const now = new Date();
       const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const diffMs = today - start;
-      const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-      if (diffDays < 0) return 0;
-      if (diffDays >= TOTAL_DAYS) return TOTAL_DAYS - 1;
-      return diffDays;
+      const diff = Math.floor((today - START_DATE) / (1000 * 60 * 60 * 24));
+      return Math.max(0, Math.min(TOTAL_DAYS - 1, diff));
     }
 
-    // ==========================================
-    // ANALYTICS & CALCULATIONS
-    // ==========================================
-    function getDayData(dayIndex) {
-      return state.days[dayIndex] || {};
-    }
+    let currentDay = getTodayIndex();
 
-    function countCompletedHabits(dayIndex) {
-      const data = getDayData(dayIndex);
-      return HABITS.reduce((acc, h) => acc + (data[h.id] ? 1 : 0), 0);
-    }
-
-    function isDayWin(dayIndex) {
-      const count = countCompletedHabits(dayIndex);
-      const required = state.strictRule === 'strict' ? 6 : 5;
-      return count >= required;
-    }
-
-    function calculateStats() {
-      let totalWins = 0;
-      let totalThm = 0;
-      let totalGym = 0;
-
-      for (let i = 0; i < TOTAL_DAYS; i++) {
-        const data = getDayData(i);
-        if (isDayWin(i)) totalWins++;
-        if (data.thm) totalThm++;
-        if (data.gym) totalGym++;
+    function getDayData(idx) {
+      if (!data.days[idx]) {
+        data.days[idx] = { habits: {}, studySatisfied: null, weight: "" };
       }
-
-      // Calculate current streak ending at today (or yesterday if today isn't finished yet)
-      const todayIdx = getTodayDayIndex();
-      let streak = 0;
-      let checkIdx = todayIdx;
-
-      if (!isDayWin(checkIdx) && checkIdx > 0) {
-        checkIdx--;
-      }
-      while (checkIdx >= 0 && isDayWin(checkIdx)) {
-        streak++;
-        checkIdx--;
-      }
-
-      return { totalWins, totalThm, totalGym, streak };
+      return data.days[idx];
     }
 
-    // ==========================================
-    // UI RENDERING
-    // ==========================================
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0', 'pointer-events-none');
-      toast.classList.add('opacity-100');
-      setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0', 'pointer-events-none');
-      }, 2200);
+    function saveData() {
+      localStorage.setItem("discipline90_v2", JSON.stringify(data));
     }
 
-    function formatTimer(sec) {
-      const m = Math.floor(sec / 60).toString().padStart(2, '0');
-      const s = (sec % 60).toString().padStart(2, '0');
-      return `${m}:${s}`;
+    function formatDate(idx) {
+      const d = new Date(START_DATE);
+      d.setDate(d.getDate() + idx);
+      return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
     }
 
-    function renderHeaderAndStats() {
-      const todayIdx = getTodayDayIndex();
-      const stats = calculateStats();
-      const winPct = Math.round((stats.totalWins / TOTAL_DAYS) * 100);
-
-      document.getElementById('header-subtitle').textContent = `Master Your Mind • Day ${todayIdx + 1} / ${TOTAL_DAYS}`;
-      document.getElementById('header-streak').textContent = `${stats.streak}d`;
-      document.getElementById('overall-progress-text').textContent = `${winPct}% (${stats.totalWins}/${TOTAL_DAYS} wins)`;
-      document.getElementById('overall-progress-bar').style.width = `${winPct}%`;
-
-      // Weight
-      const lost = TARGET_START_WEIGHT - state.currentWeight;
-      const toGo = Math.max(0, state.currentWeight - TARGET_GOAL_WEIGHT);
-      document.getElementById('current-weight-display').textContent = state.currentWeight.toFixed(1);
-      document.getElementById('weight-delta').textContent = `${lost >= 0 ? lost.toFixed(1) : '0.0'} kg lost • ${toGo.toFixed(1)} kg to go`;
-
-      // Stats Cards
-      document.getElementById('stat-streak').textContent = stats.streak;
-      document.getElementById('stat-wins').textContent = stats.totalWins;
-      document.getElementById('stat-thm').textContent = stats.totalThm;
-      document.getElementById('stat-gym').textContent = stats.totalGym;
+    function changeDay(step) {
+      currentDay = Math.max(0, Math.min(TOTAL_DAYS - 1, currentDay + step));
+      render();
     }
 
-    function renderDateNav() {
-      const dateObj = addDays(state.startDate, selectedDayIndex);
-      document.getElementById('selected-day-label').textContent = `DAY ${selectedDayIndex + 1}`;
-      document.getElementById('selected-date-label').textContent = formatDisplayDate(dateObj);
-
-      document.getElementById('prev-day-btn').disabled = selectedDayIndex === 0;
-      document.getElementById('prev-day-btn').classList.toggle('opacity-30', selectedDayIndex === 0);
-      document.getElementById('next-day-btn').disabled = selectedDayIndex === TOTAL_DAYS - 1;
-      document.getElementById('next-day-btn').classList.toggle('opacity-30', selectedDayIndex === TOTAL_DAYS - 1);
-
-      const jumpBtn = document.getElementById('jump-today-btn');
-      jumpBtn.classList.toggle('hidden', selectedDayIndex === getTodayDayIndex());
+    function setMode(mode) {
+      data.mode = mode;
+      saveData();
+      render();
     }
 
-    function renderHabits() {
-      const container = document.getElementById('habits-list');
-      const dayData = getDayData(selectedDayIndex);
-      container.innerHTML = '';
+    function toggleHabit(key) {
+      const day = getDayData(currentDay);
+      day.habits[key] = !day.habits[key];
+      saveData();
+      render();
+    }
 
-      HABITS.forEach((habit, idx) => {
-        const isDone = !!dayData[habit.id];
-        const card = document.createElement('div');
-        card.className = `habit-card rounded-2xl border p-3.5 transition-all duration-200 ${
-          isDone
-            ? 'bg-emerald-950/25 border-emerald-500/45'
-            : 'bg-surface border-slate-800/90 hover:border-slate-700'
-        }`;
+    function setSatisfaction(val) {
+      const day = getDayData(currentDay);
+      day.studySatisfied = day.studySatisfied === val ? null : val;
+      saveData();
+      render();
+    }
 
-        const topRow = document.createElement('div');
-        topRow.className = 'flex items-center gap-3.5 cursor-pointer select-none';
-        topRow.onclick = (e) => {
-          // Ignore clicks originating inside timer controls
-          if (e.target.closest('.timer-controls')) return;
-          toggleHabit(habit.id);
-        };
+    function saveWeight() {
+      const val = document.getElementById("weightInput").value;
+      const day = getDayData(currentDay);
+      day.weight = val;
+      saveData();
+      document.getElementById("weightSavedMsg").textContent = val ? "Saved!" : "";
+      render();
+    }
 
-        topRow.innerHTML = `
-          <div class="habit-check w-8 h-8 rounded-xl border-2 flex items-center justify-center shrink-0 ${
-            isDone
-              ? 'bg-emerald-500 border-emerald-400 text-obsidian'
-              : 'bg-obsidian border-slate-600 text-transparent'
-          }">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="text-sm">${habit.icon}</span>
-              <span class="text-sm sm:text-[15px] font-bold tracking-tight ${isDone ? 'text-emerald-300 line-through decoration-emerald-500/50' : 'text-white'}">
-                ${idx + 1}. ${habit.title}
-              </span>
+    function isDayWon(dayObj) {
+      const done = HABITS.filter(h => dayObj.habits && dayObj.habits[h.key]).length;
+      const req = data.mode === "strict" ? 7 : 6;
+      return done >= req;
+    }
+
+    function render() {
+      const day = getDayData(currentDay);
+      document.getElementById("dayLabel").textContent = `Day ${currentDay + 1}`;
+      document.getElementById("dateLabel").textContent = formatDate(currentDay);
+
+      document.getElementById("strictBtn").classList.toggle("active", data.mode === "strict");
+      document.getElementById("flexBtn").classList.toggle("active", data.mode === "flex");
+
+      // Render habits
+      const listEl = document.getElementById("habitsList");
+      listEl.innerHTML = "";
+      let doneCount = 0;
+
+      HABITS.forEach(h => {
+        const isDone = !!day.habits[h.key];
+        if (isDone) doneCount++;
+
+        const row = document.createElement("div");
+        row.className = "habit-item" + (isDone ? " done" : "");
+        row.onclick = () => toggleHabit(h.key);
+        row.innerHTML = `
+          <div class="habit-left">
+            <div class="checkbox">${isDone ? "✓" : ""}</div>
+            <div>
+              <span class="habit-text">${h.title}</span>
+              <span class="habit-sub">${h.sub}</span>
             </div>
-            <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5 truncate">${habit.subtitle}</p>
           </div>
         `;
+        listEl.appendChild(row);
 
-        card.appendChild(topRow);
-
-        // Built-in 15:00 countdown timer for English Speaking
-        if (habit.hasTimer) {
-          const timerBox = document.createElement('div');
-          timerBox.className = 'timer-controls mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2';
-          timerBox.innerHTML = `
-            <div class="flex items-center gap-2">
-              <span class="text-[10px] font-mono uppercase tracking-wider text-cyan-400">Timer</span>
-              <span id="english-timer-display" class="font-mono text-base font-bold px-2.5 py-0.5 rounded-lg bg-obsidian border border-slate-700 ${
-                timerRunning ? 'text-cyan-300 border-cyan-500/50' : 'text-white'
-              }">${formatTimer(timerRemaining)}</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <button id="timer-toggle-btn" class="text-[11px] font-mono font-bold px-3 py-1.5 rounded-lg transition active:scale-95 ${
-                timerRunning
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                  : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30'
-              }">
-                ${timerRunning ? 'Pause' : 'Start'}
-              </button>
-              <button id="timer-reset-btn" class="text-[11px] font-mono font-semibold px-2.5 py-1.5 rounded-lg bg-obsidian text-slate-400 hover:text-white border border-slate-700 transition active:scale-95">
-                Reset
-              </button>
+        if (h.hasSatisfaction) {
+          const satBox = document.createElement("div");
+          satBox.className = "satisfaction-box";
+          satBox.innerHTML = `
+            <span>Aaj apni padhai se satisfied ho?</span>
+            <div class="sat-btns">
+              <button class="yes ${day.studySatisfied === 'yes' ? 'active' : ''}" onclick="setSatisfaction('yes')">Satisfied</button>
+              <button class="no ${day.studySatisfied === 'no' ? 'active' : ''}" onclick="setSatisfaction('no')">Not Satisfied</button>
             </div>
           `;
-          card.appendChild(timerBox);
+          listEl.appendChild(satBox);
         }
-
-        container.appendChild(card);
       });
 
-      // Attach timer listeners
-      const toggleBtn = document.getElementById('timer-toggle-btn');
-      const resetBtn = document.getElementById('timer-reset-btn');
-      if (toggleBtn) toggleBtn.addEventListener('click', toggleEnglishTimer);
-      if (resetBtn) resetBtn.addEventListener('click', resetEnglishTimer);
-    }
+      // Status Card
+      const req = data.mode === "strict" ? 7 : 6;
+      const won = doneCount >= req;
+      const statusCard = document.getElementById("statusCard");
+      statusCard.className = "card status-card " + (won ? "pass" : "fail");
+      document.getElementById("statusTitle").textContent = won
+        ? `YES! MANN PE KAABU (${doneCount}/7)`
+        : `NOT YET (${doneCount}/7)`;
+      document.getElementById("statusSub").textContent = won
+        ? "Shabash! Aaj ka din jeet liya."
+        : `${req - doneCount} aur task complete karo aaj jeetne ke liye.`;
 
-    function renderControlCard() {
-      const count = countCompletedHabits(selectedDayIndex);
-      const isWin = isDayWin(selectedDayIndex);
-      const card = document.getElementById('control-card');
-      const iconBox = document.getElementById('control-icon-box');
-      const title = document.getElementById('control-title');
-      const subtitle = document.getElementById('control-subtitle');
-      const strictLabel = document.getElementById('strictness-label');
-      const dots = document.getElementById('control-dots').children;
-
-      strictLabel.textContent = state.strictRule === 'strict' ? 'Strict 6/6' : 'Flex 5/6';
-
-      // Reset classes
-      card.className = 'rounded-2xl p-4 sm:p-5 border transition-all duration-300';
-
-      if (isWin) {
-        card.classList.add('bg-emerald-950/35', 'border-emerald-500/60', 'glow-emerald');
-        iconBox.className = 'w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 bg-emerald-500/20 border border-emerald-400/50';
-        iconBox.textContent = '👑';
-        title.className = 'text-base sm:text-lg font-extrabold tracking-tight text-emerald-300 leading-snug';
-        title.textContent = `MAN PE KAABU PAYA! (${count}/6)`;
-        subtitle.className = 'text-xs text-emerald-200/80 mt-0.5';
-        subtitle.textContent = count === 6 ? 'Full Control • 100% locked in. Respect!' : 'Flexible rule cleared! Great discipline today.';
-      } else if (count >= 4) {
-        card.classList.add('bg-amber-950/25', 'border-amber-500/50', 'glow-amber');
-        iconBox.className = 'w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 bg-amber-500/15 border border-amber-400/40';
-        iconBox.textContent = '⚡';
-        title.className = 'text-base sm:text-lg font-extrabold tracking-tight text-amber-300 leading-snug';
-        title.textContent = `Partial Control (${count}/6)`;
-        subtitle.className = 'text-xs text-amber-200/75 mt-0.5';
-        subtitle.textContent = `So close! Push for the remaining ${6 - count} to win the day.`;
+      // Weight
+      document.getElementById("weightInput").value = day.weight || "";
+      if (day.weight) {
+        const left = (parseFloat(day.weight) - 75).toFixed(1);
+        document.getElementById("weightProgress").textContent = `${left} kg to target`;
       } else {
-        card.classList.add('bg-surface', 'border-slate-800');
-        iconBox.className = 'w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 bg-obsidian border border-slate-700';
-        iconBox.textContent = '🧠';
-        title.className = 'text-base sm:text-lg font-extrabold tracking-tight text-slate-200 leading-snug';
-        title.textContent = `Abhi Control Baki Hai (${count}/6)`;
-        subtitle.className = 'text-xs text-slate-400 mt-0.5';
-        subtitle.textContent = 'Complete your top 6 habits to conquer your mind today.';
+        document.getElementById("weightProgress").textContent = "Target: 75 kg";
       }
 
-      // Update 6 mini dots
-      for (let i = 0; i < 6; i++) {
-        if (i < count) {
-          dots[i].className = `h-1.5 rounded-full transition-all duration-300 ${
-            isWin ? 'bg-emerald-400' : count >= 4 ? 'bg-amber-400' : 'bg-cyan-500'
-          }`;
-        } else {
-          dots[i].className = 'h-1.5 rounded-full bg-slate-800 transition-all duration-300';
-        }
-      }
-    }
-
-    function renderHeatmap() {
-      const grid = document.getElementById('heatmap-grid');
-      grid.innerHTML = '';
+      // Heatmap & Stats
+      const heatEl = document.getElementById("heatmap");
+      heatEl.innerHTML = "";
+      let totalWon = 0;
+      let satDays = 0;
+      let streak = 0;
 
       for (let i = 0; i < TOTAL_DAYS; i++) {
-        const count = countCompletedHabits(i);
-        const isWin = isDayWin(i);
-        const isSelected = i === selectedDayIndex;
+        const d = data.days[i] || { habits: {} };
+        const count = HABITS.filter(h => d.habits && d.habits[h.key]).length;
+        const passed = count >= req;
+        if (passed) totalWon++;
+        if (d.studySatisfied === "yes") satDays++;
 
-        const box = document.createElement('button');
-        let bgClass = 'bg-slate-800/80 text-slate-500 hover:bg-slate-700';
-        if (isWin) {
-          bgClass = 'bg-emerald-500 text-obsidian font-bold shadow-sm shadow-emerald-500/30';
-        } else if (count >= 4) {
-          bgClass = 'bg-amber-500/85 text-obsidian font-bold';
-        } else if (count > 0) {
-          bgClass = 'bg-cyan-900/60 text-cyan-300 border border-cyan-500/30';
-        }
-
-        box.className = `aspect-square rounded-md text-[10px] font-mono flex items-center justify-center transition active:scale-90 ${bgClass} ${
-          isSelected ? 'ring-2 ring-cyan-400 ring-offset-2 ring-offset-surface' : ''
-        }`;
-        box.textContent = i + 1;
-        box.title = `Day ${i + 1}: ${count}/6`;
-        box.onclick = () => {
-          selectedDayIndex = i;
-          renderAll();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        };
-
-        grid.appendChild(box);
+        const cell = document.createElement("div");
+        cell.className = "day-cell";
+        if (i === currentDay) cell.classList.add("active");
+        if (passed) cell.classList.add("pass");
+        else if (count > 0) cell.classList.add("partial");
+        cell.textContent = i + 1;
+        cell.onclick = () => { currentDay = i; render(); };
+        heatEl.appendChild(cell);
       }
+
+      // Current streak up to currentDay
+      for (let i = currentDay; i >= 0; i--) {
+        const d = data.days[i] || { habits: {} };
+        const count = HABITS.filter(h => d.habits && d.habits[h.key]).length;
+        if (count >= req) streak++;
+        else break;
+      }
+
+      document.getElementById("daysWon").textContent = totalWon;
+      document.getElementById("streakCount").textContent = streak;
+      document.getElementById("satCount").textContent = satDays;
     }
 
-    function renderAll() {
-      renderHeaderAndStats();
-      renderDateNav();
-      renderHabits();
-      renderControlCard();
-      renderHeatmap();
+    // 15-minute Timer
+    let timerSeconds = 15 * 60;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
     }
 
-    // ==========================================
-    // ACTIONS
-    // ==========================================
-    function toggleHabit(habitId) {
-      if (!state.days[selectedDayIndex]) {
-        state.days[selectedDayIndex] = {};
-      }
-      const nextVal = !state.days[selectedDayIndex][habitId];
-      state.days[selectedDayIndex][habitId] = nextVal;
-      saveState();
-
-      if (nextVal && isDayWin(selectedDayIndex) && countCompletedHabits(selectedDayIndex) === (state.strictRule === 'strict' ? 6 : 5)) {
-        showToast('👑 MANN PE KAABU PAYA!');
-      }
-      renderAll();
-    }
-
-    function toggleEnglishTimer() {
-      if (timerRunning) {
+    function toggleTimer() {
+      const btn = document.getElementById("timerToggle");
+      if (timerInterval) {
         clearInterval(timerInterval);
-        timerRunning = false;
-        renderHabits();
+        timerInterval = null;
+        btn.textContent = "Resume";
       } else {
-        if (timerRemaining <= 0) timerRemaining = ENGLISH_TIMER_SECONDS;
-        timerRunning = true;
+        btn.textContent = "Pause";
         timerInterval = setInterval(() => {
-          timerRemaining--;
-          const disp = document.getElementById('english-timer-display');
-          if (disp) disp.textContent = formatTimer(timerRemaining);
-
-          if (timerRemaining <= 0) {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
             clearInterval(timerInterval);
-            timerRunning = false;
-            timerRemaining = 0;
-            // Automatically check off English Speaking habit
-            if (!state.days[selectedDayIndex]) state.days[selectedDayIndex] = {};
-            state.days[selectedDayIndex].english = true;
-            saveState();
-            showToast('🎙️ 15 min complete! English Speaking checked.');
-            renderAll();
+            timerInterval = null;
+            btn.textContent = "Done!";
+            const day = getDayData(currentDay);
+            day.habits["english"] = true;
+            saveData();
+            render();
           }
         }, 1000);
-        renderHabits();
       }
     }
 
-    function resetEnglishTimer() {
+    function resetTimer() {
       clearInterval(timerInterval);
-      timerRunning = false;
-      timerRemaining = ENGLISH_TIMER_SECONDS;
-      renderHabits();
+      timerInterval = null;
+      timerSeconds = 15 * 60;
+      document.getElementById("timerToggle").textContent = "Start";
+      updateTimerUI();
     }
 
-    // ==========================================
-    // EVENT LISTENERS
-    // ==========================================
-    document.getElementById('prev-day-btn').addEventListener('click', () => {
-      if (selectedDayIndex > 0) {
-        selectedDayIndex--;
-        renderAll();
-      }
-    });
-
-    document.getElementById('next-day-btn').addEventListener('click', () => {
-      if (selectedDayIndex < TOTAL_DAYS - 1) {
-        selectedDayIndex++;
-        renderAll();
-      }
-    });
-
-    document.getElementById('jump-today-btn').addEventListener('click', () => {
-      selectedDayIndex = getTodayDayIndex();
-      renderAll();
-    });
-
-    document.getElementById('strictness-toggle').addEventListener('click', () => {
-      state.strictRule = state.strictRule === 'strict' ? 'flexible' : 'strict';
-      saveState();
-      showToast(state.strictRule === 'strict' ? 'Rule: Strict 6/6' : 'Rule: Flexible 5/6');
-      renderAll();
-    });
-
-    // Weight Modal
-    const weightModal = document.getElementById('weight-modal');
-    document.getElementById('open-weight-btn').addEventListener('click', () => {
-      document.getElementById('weight-input').value = state.currentWeight.toFixed(1);
-      weightModal.classList.remove('hidden');
-      weightModal.classList.add('flex');
-    });
-    document.getElementById('cancel-weight-btn').addEventListener('click', () => {
-      weightModal.classList.add('hidden');
-      weightModal.classList.remove('flex');
-    });
-    document.getElementById('save-weight-btn').addEventListener('click', () => {
-      const val = parseFloat(document.getElementById('weight-input').value);
-      if (!isNaN(val) && val >= 40 && val <= 200) {
-        state.currentWeight = val;
-        saveState();
-        renderHeaderAndStats();
-        showToast(`⚖️ Weight updated to ${val.toFixed(1)} kg`);
-      }
-      weightModal.classList.add('hidden');
-      weightModal.classList.remove('flex');
-    });
-
-    // Settings (Start Date) Modal
-    const settingsModal = document.getElementById('settings-modal');
-    document.getElementById('open-settings-btn').addEventListener('click', () => {
-      document.getElementById('start-date-input').value = state.startDate;
-      settingsModal.classList.remove('hidden');
-      settingsModal.classList.add('flex');
-    });
-    document.getElementById('cancel-settings-btn').addEventListener('click', () => {
-      settingsModal.classList.add('hidden');
-      settingsModal.classList.remove('flex');
-    });
-    document.getElementById('save-settings-btn').addEventListener('click', () => {
-      const val = document.getElementById('start-date-input').value;
-      if (val) {
-        state.startDate = val;
-        selectedDayIndex = getTodayDayIndex();
-        saveState();
-        renderAll();
-        showToast('📅 Start date updated!');
-      }
-      settingsModal.classList.add('hidden');
-      settingsModal.classList.remove('flex');
-    });
-
-    // Reset Modal
-    const resetModal = document.getElementById('reset-modal');
-    document.getElementById('open-reset-btn').addEventListener('click', () => {
-      resetModal.classList.remove('hidden');
-      resetModal.classList.add('flex');
-    });
-    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
-      resetModal.classList.add('hidden');
-      resetModal.classList.remove('flex');
-    });
-    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
-      state.days = {};
-      state.currentWeight = TARGET_START_WEIGHT;
-      selectedDayIndex = 0;
-      resetEnglishTimer();
-      saveState();
-      renderAll();
-      resetModal.classList.add('hidden');
-      resetModal.classList.remove('flex');
-      showToast('Challenge reset to Day 1.');
-    });
-
-    // Initial Render
-    renderAll();
+    render();
+    updateTimerUI();
   </script>
 </body>
 </html>
